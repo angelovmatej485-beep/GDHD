@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guard Your Heart — Klausur Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --surface2: #1e2332;
+    --border: #2a3045;
+    --accent: #e8a03c;
+    --accent2: #5b8cf7;
+    --accent3: #4ecb8d;
+    --accent4: #e05c6f;
+    --text: #e8eaf0;
+    --text-muted: #7a8099;
+    --text-dim: #4a5270;
+    --red-bg: rgba(224,92,111,0.1);
+    --blue-bg: rgba(91,140,247,0.1);
+    --green-bg: rgba(78,203,141,0.1);
+    --warn-bg: rgba(232,160,60,0.1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0f1117 0%, #1a1228 50%, #0f1520 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 1.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: 50%; transform: translateX(-50%);
+    width: 400px; height: 200px;
+    background: radial-gradient(ellipse, rgba(232,160,60,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    margin-bottom: .6rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    color: var(--text);
+    margin-bottom: .35rem;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+  }
+  .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .htag {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: .6rem 1.5rem;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .tab {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid transparent;
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .tab:hover { color: var(--text); background: var(--surface2); }
+  .tab.active {
+    background: var(--accent);
+    color: #0f1117;
+    border-color: var(--accent);
+  }
+
+  .main { max-width: 820px; margin: 0 auto; padding: 1.5rem; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Typography */
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 1.2rem 0 .5rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin: .8rem 0 .3rem;
+  }
+  p { font-size: 14px; color: var(--text); margin-bottom: .6rem; }
+  ul { padding-left: 1.3rem; margin-bottom: .6rem; }
+  li { font-size: 14px; color: var(--text); margin-bottom: .3rem; }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem;
+    margin-bottom: .8rem;
+  }
+  .card-accent-left {
+    border-left: 3px solid var(--accent);
+  }
+  .card-accent-blue { border-left: 3px solid var(--accent2); }
+  .card-accent-green { border-left: 3px solid var(--accent3); }
+  .card-accent-red { border-left: 3px solid var(--accent4); }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+  /* Chapter blocks */
+  .chapter-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: .7rem;
+    overflow: hidden;
+  }
+  .chapter-header {
+    background: var(--surface2);
+    padding: .65rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border);
+  }
+  .chapter-header:hover { background: #242a3a; }
+  .chapter-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .chapter-range {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: var(--warn-bg);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .chapter-body { padding: 1rem; display: none; }
+  .chapter-body.open { display: block; }
+  .chevron { color: var(--text-muted); font-size: 12px; transition: transform .2s; }
+  .chapter-header.open .chevron { transform: rotate(90deg); }
+
+  /* Phrases */
+  .phrase {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 6px 6px 0;
+    padding: .55rem .85rem;
+    margin: .4rem 0;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-muted);
+  }
+  .phrase strong { color: var(--accent2); font-style: normal; }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin: 2px;
+    letter-spacing: .03em;
+  }
+  .b-red { background: var(--red-bg); color: var(--accent4); border: 1px solid rgba(224,92,111,0.3); }
+  .b-blue { background: var(--blue-bg); color: var(--accent2); border: 1px solid rgba(91,140,247,0.3); }
+  .b-green { background: var(--green-bg); color: var(--accent3); border: 1px solid rgba(78,203,141,0.3); }
+  .b-warn { background: var(--warn-bg); color: var(--accent); border: 1px solid rgba(232,160,60,0.3); }
+
+  /* Alert box */
+  .alert {
+    border-radius: 8px;
+    padding: .7rem 1rem;
+    margin: .8rem 0;
+    font-size: 13px;
+    display: flex;
+    gap: .5rem;
+    align-items: flex-start;
+  }
+  .alert-warn { background: var(--warn-bg); border: 1px solid rgba(232,160,60,0.25); color: var(--accent); }
+  .alert-info { background: var(--blue-bg); border: 1px solid rgba(91,140,247,0.25); color: var(--accent2); }
+  .alert-green { background: var(--green-bg); border: 1px solid rgba(78,203,141,0.25); color: var(--accent3); }
+  .alert-red { background: var(--red-bg); border: 1px solid rgba(224,92,111,0.25); color: var(--accent4); }
+  .alert-icon { font-size: 15px; flex-shrink: 0; }
+
+  /* Example blocks */
+  .example-block {
+    background: #0c1020;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .85rem 1rem;
+    margin: .6rem 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #b0b8d0;
+  }
+  .example-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin-bottom: .4rem;
+  }
+  .highlight { color: var(--accent3); font-weight: 600; }
+  .highlight2 { color: var(--accent4); }
+
+  /* Character arc */
+  .arc-row {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: .4rem 0;
+    font-size: 13px;
+  }
+  .arc-arrow { color: var(--accent); font-size: 16px; }
+
+  /* Key scene */
+  .scene-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: .7rem;
+    display: flex;
+    gap: .75rem;
+  }
+  .scene-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--accent);
+    opacity: .4;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .scene-body {}
+  .scene-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: .3rem; }
+  .scene-chap {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: .4rem;
+  }
+  .scene-sig { font-size: 13px; color: var(--text-muted); margin-top: .4rem; }
+  .scene-sig strong { color: var(--accent3); }
+
+  /* Steps */
+  .step {
+    display: flex;
+    gap: .75rem;
+    margin-bottom: .6rem;
+    align-items: flex-start;
+  }
+  .step-num {
+    background: var(--accent);
+    color: #0f1117;
+    font-size: 11px;
+    font-weight: 700;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-text { font-size: 14px; }
+
+  /* Separator */
+  .sep { border: none; border-top: 1px solid var(--border); margin: 1.2rem 0; }
+
+  /* Char grid */
+  .char-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+  .char-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+  }
+  .char-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: .5rem;
+  }
+  .char-name.aidan { color: #5b8cf7; }
+  .char-name.iona { color: #e05c6f; }
+
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+
+  /* Atmosphere adjectives */
+  .adj-grid { display: flex; flex-wrap: wrap; gap: 6px; margin: .5rem 0; }
+  .adj-badge {
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text-muted);
+  }
+  .adj-badge.neg { border-color: rgba(224,92,111,.3); color: var(--accent4); background: var(--red-bg); }
+  .adj-badge.pos { border-color: rgba(78,203,141,.3); color: var(--accent3); background: var(--green-bg); }
+  .adj-badge.neut { border-color: rgba(91,140,247,.3); color: var(--accent2); background: var(--blue-bg); }
+
+  @media (max-width: 600px) {
+    .grid2, .char-grid { grid-template-columns: 1fr; }
+    .grid3 { grid-template-columns: 1fr; }
+    .scene-card { flex-direction: column; gap: .4rem; }
+    .nav { gap: 4px; }
+    .tab { font-size: 12px; padding: 5px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Klausur Guide · Grade 11 · English</div>
+  <h1>Guard Your <span>Heart</span></h1>
+  <p class="hero-sub">Sue Divin · Chapters 1–30 · Detaillierter Lernguide</p>
+  <div class="hero-tags">
+    <span class="htag">Summary</span>
+    <span class="htag">Atmosphere Analysis</span>
+    <span class="htag">Perspective Rewrite</span>
+    <span class="htag">Comment / Assess</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="tab active" onclick="show('summary', this)">📖 Summary</div>
+  <div class="tab" onclick="show('chars', this)">👤 Charaktere</div>
+  <div class="tab" onclick="show('themes', this)">💡 Themen</div>
+  <div class="tab" onclick="show('scenes', this)">🎬 Key Scenes</div>
+  <div class="tab" onclick="show('tasks', this)">✍️ Aufgabentypen</div>
+  <div class="tab" onclick="show('examples', this)">📝 Musterantworten</div>
+  <div class="tab" onclick="show('phrases', this)">🗣️ Phrasen</div>
+  <div class="tab" onclick="show('quiz', this)">🧠 Quiz</div>
+</nav>
+
+<div class="main">
+
+<!-- ══════════════════ SUMMARY ══════════════════ -->
+<div id="summary" class="panel active">
+  <h2>Plot Summary — Kapitel 1–30</h2>
+
+  <div class="alert alert-info">
+    <span class="alert-icon">ℹ️</span>
+    <span><strong>Setting:</strong> Derry/Londonderry, Nordirland. Sommer 2016. 18 Jahre nach dem Karfreitagsabkommen (Good Friday Agreement, 1998) — offiziell Frieden, aber sektiererische Spannungen, getrennte Viertel und generationsübergreifender Hass sind geblieben. Die Stadt ist buchstäblich geteilt: ein katholisch-republikanisches Westufer, ein protestantisch-loyalistisches Ostufer, verbunden durch die Peace Bridge.</span>
+  </div>
+
+  <div class="alert alert-warn">
+    <span class="alert-icon">⚠️</span>
+    <span><strong>Erzählperspektive:</strong> Das Buch wechselt kapitelweise zwischen Aidan (tendenziell ungerade Kapitel) und Iona (tendenziell gerade Kapitel) in <strong>Ich-Perspektive (first person)</strong>. Beide schildern dieselben Ereignisse aus ihrer eigenen Sicht — das ist ein zentrales Stilmittel: der Leser sieht, wie unterschiedlich dieselbe Realität wahrgenommen wird.</span>
+  </div>
+
+  <!-- KURZVERSION -->
+  <div class="chapter-block">
+    <div class="chapter-header" onclick="toggleChap(this)">
+      <span class="chapter-title">⚡ Kurzversion — Für schnelles Durchlesen</span>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="chapter-range" style="background:var(--blue-bg);color:var(--accent2)">TL;DR</span>
+        <span class="chevron">▶</span>
+      </div>
+    </div>
+    <div class="chapter-body">
+      <div class="alert alert-info" style="margin-bottom:.8rem">
+        <span class="alert-icon">💡</span>
+        <span>Diese Version reicht, wenn du in der Klausur kurz die Handlung erklären musst — 4 Sätze, komplett auswendig lernbar.</span>
+      </div>
+      <div class="example-block">
+        <div class="example-label">Kurzversion — Kap. 1–30</div>
+        <p><span class="highlight">Kap. 1–5:</span> Aidan, ein 18-jähriger Katholik, wird nach einer Party auf der Peace Bridge in Derry von Loyalisten angegriffen; die protestantische Iona rettet ihn, indem sie den Angriff filmt und die Täter konfrontiert.</p>
+        <p style="margin-top:.4rem"><span class="highlight">Kap. 6–12:</span> Iona gibt Aidan sein Handy zurück; trotz Misstrauen treffen sie sich wiederholt auf neutralem Boden und lernen sich kennen, während im Hintergrund Seans Radikalisierung beginnt.</p>
+        <p style="margin-top:.4rem"><span class="highlight">Kap. 13–22:</span> Aidan öffnet sich emotional — er erzählt Iona vom Tod seiner Mutter; ihre Verbindung vertieft sich, aber beide verbergen sie vor ihren Familien.</p>
+        <p style="margin-top:.4rem"><span class="highlight">Kap. 23–30:</span> Der Druck steigt: Sean versucht Aidan in paramilitärische Aktivitäten zu ziehen, Ionas Vater wird misstrauisch — die Geheimbeziehung steht kurz vor der Konfrontation.</p>
+      </div>
+      <div class="alert alert-green" style="margin-top:.6rem">
+        <span class="alert-icon">✅</span>
+        <span><strong>Exam-Satz (1 Satz für alles):</strong> "Guard Your Heart follows Aidan, a Catholic boy, and Iona, a Protestant girl, who meet after she saves him from a sectarian attack in Derry and secretly build a relationship across the community divide, while both face growing pressure from their families."</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="chapter-block">
+    <div class="chapter-header" onclick="toggleChap(this)">
+      <span class="chapter-title">⚡ Der Angriff — The Inciting Incident</span>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="chapter-range">Kap. 1–5</span>
+        <span class="chevron">▶</span>
+      </div>
+    </div>
+    <div class="chapter-body">
+      <p>Die Handlung beginnt an einem Sommerabend in Derry. <strong>Aidan</strong> (18, katholisch, republikanisch) hat gerade seine A-Levels abgeschlossen und geht mit Freunden zu einer Abschlussfeier. Er trinkt zu viel und wandert alleine los — betrunken und ohne nachzudenken überquert er die <strong>Peace Bridge</strong> auf die protestantische Seite der Stadt.</p>
+      <p>Eine Gruppe loyalistischer Jugendlicher erkennt ihn an seinem <strong>Celtic-Fußballtrikot</strong> (ein eindeutiges Symbol für katholische Identität in Nordirland) und greift ihn brutal an. Aidan kann sich kaum wehren.</p>
+      <p><strong>Iona</strong> (18, protestantisch, britisch) ist zufällig in der Nähe, zusammen mit ihrem jüngeren Bruder <strong>Andy</strong>. Sie sieht, was passiert, greift Aidans Handy — das auf dem Boden liegt — und filmt die Tat. Dann stellt sie sich direkt den Angreifern entgegen und fordert sie auf aufzuhören. Die Täter verschwinden. Iona verlässt die Szene mit Andy, bevor Aidan zu sich kommt. Sie nimmt das Handy mit.</p>
+      <p>Aidan erwacht benommen, verletzt, ohne Handy. Er findet den Weg nach Hause zu seiner <strong>Nan</strong> (Großmutter), sagt ihr aber kaum etwas über das, was passiert ist — er will keinen Ärger und keine Fragen. Intern ist er erschüttert, aber zeigt es nicht.</p>
+      <p>Parallel wird Ionas Perspektive gezeigt: Sie ist von der Gewalt schockiert, aber auch von ihrer eigenen Reaktion überrascht — sie hat instinktiv gehandelt, obwohl es das Einfachste gewesen wäre, wegzuschauen. Andy ist beunruhigt und versucht, sie wegzuziehen, aber Iona ist nicht bereit, den Angriff zu ignorieren.</p>
+      <div class="alert alert-green" style="margin-top:.6rem">
+        <span class="alert-icon">✅</span>
+        <span><strong>Bedeutung:</strong> Dieser Moment ist das <em>inciting incident</em> — ohne ihn gibt es keine Geschichte. Er zeigt sofort: (1) Sektiererische Gewalt ist noch real. (2) Iona handelt moralisch, wo andere wegschauen. (3) Aidans Verletzlichkeit hinter seiner harten Oberfläche.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="chapter-block">
+    <div class="chapter-header" onclick="toggleChap(this)">
+      <span class="chapter-title">📱 Erster Kontakt & Hintergrund</span>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="chapter-range">Kap. 6–12</span>
+        <span class="chevron">▶</span>
+      </div>
+    </div>
+    <div class="chapter-body">
+      <p>Iona kontaktiert Aidan über sein Handy, um es zurückzugeben. Das erste Gespräch ist kurz und vorsichtig — beide wissen, wie ungewöhnlich diese Situation ist. Sie einigen sich auf ein Treffen auf <strong>neutralem Boden</strong>: kein republikanisches, kein loyalistisches Gebiet. Irgendwo in der Mitte.</p>
+      <p>Das Treffen selbst ist unbeholfen. Aidan ist misstrauisch und defensiv — er kann kaum glauben, dass eine Protestantin ihm geholfen hat, und weiß nicht, was er von ihr halten soll. Iona ist ruhiger, aber auch sie muss gegen eingeübte Vorurteile ankämpfen. Beide merken, wie absurd ihre Situation ist: gleiche Stadt, gleiche Sprache, gleiches Alter — und doch wurden sie erzogen, einander zu misstrauen.</p>
+      <p>In diesen Kapiteln werden die Hintergründe beider Figuren ausgebaut. Aidans älterer Bruder <strong>Sean</strong> driftet in eine radikale republikanische Splittergruppe hinein — er hat Kontakt zu Männern, die die alten paramilitärischen Strukturen wieder aufbauen wollen. Aidan weiß davon und ist hin- und hergerissen: Sean ist sein Bruder, aber Aidan will damit nichts zu tun haben.</p>
+      <p>Ionas Familiensituation ist ebenfalls komplex: ihr <strong>Vater</strong> und ihr Bruder <strong>John</strong> sind beide bei der Polizei (PSNI — Police Service of Northern Ireland). Für viele Katholiken ist die Polizei noch immer ein Symbol des Loyalismus. Wenn Ionas Familie erfährt, dass sie einen Katholiken trifft, wäre das ein ernstes Problem. Andy war beim Angriff dabei und weiß, dass Iona geholfen hat — sein Schweigen ist nicht garantiert.</p>
+      <p>Trotz allem treffen sich Aidan und Iona ein zweites Mal. Und ein drittes. Die Neugier ist stärker als das Misstrauen.</p>
+      <div class="alert alert-warn">
+        <span class="alert-icon">⚠️</span>
+        <span><strong>Spannung:</strong> Beide tragen "Bomben" in ihrer Familiengeschichte — Seans Radikalisierung auf Aidans Seite, die Polizei-Loyalität auf Ionas Seite. Wenn diese Welten kollidieren, könnte alles explodieren.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="chapter-block">
+    <div class="chapter-header" onclick="toggleChap(this)">
+      <span class="chapter-title">💛 Nähe wächst — Emotional Opening Up</span>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="chapter-range">Kap. 13–22</span>
+        <span class="chevron">▶</span>
+      </div>
+    </div>
+    <div class="chapter-body">
+      <p>Die Treffen werden regelmäßiger und tiefer. Aidan und Iona lernen sich wirklich kennen — nicht als Repräsentanten ihrer Gemeinschaften, sondern als Menschen. Die Unterhaltungen bewegen sich von vorsichtigem Small-Talk zu echten, verletzlichen Gesprächen.</p>
+      <p>Der wichtigste Moment: Aidan erzählt Iona von seiner <strong>Mutter</strong>, die an Krebs gestorben ist. Das ist das erste Mal seit langer Zeit, dass er wirklich offen über diesen Verlust spricht. Seine Mutter war die emotionale Stütze seines Lebens — ohne sie hat er sich in Zynismus und die Idee geflüchtet, Derry so schnell wie möglich zu verlassen. Iona hört zu, ohne zu urteilen. Dieser Moment ist sein größter emotionaler Wendepunkt.</p>
+      <p>Iona ihrerseits öffnet sich über den Druck in ihrer eigenen Familie: strenge religiöse Erwartungen, ein kontrollierender Vater, das Bild der "braven protestantischen Tochter". Sie betont, dass sie Aidan nicht aus Rebellion trifft — sondern weil sie ihn als Menschen sieht, unabhängig davon, welche Flagge über seinem Viertel weht.</p>
+      <p>Parallel dazu trifft Aidan regelmäßig <strong>Paddy</strong> — einen älteren Mann, der als Maler in der Stadt arbeitet und die Troubles als junger Mann selbst erlebt hat. Paddy ist kein Prediger: Er moralisiert nicht, gibt keine einfachen Antworten. Aber er stellt die richtigen Fragen und zeigt Aidan, dass Menschen, die Hass erzogen wurden, trotzdem einen anderen Weg wählen können. Paddy ist ein stiller Beweis dafür, dass Veränderung möglich ist.</p>
+      <p>Der abwechselnde Erzählstil wird in diesen Kapiteln besonders deutlich: Beide beschreiben dieselben Treffen, aber mit unterschiedlichen Wahrnehmungen und Sorgen. Aidan denkt an seinen Vater, an Sean, an seine tote Mutter. Iona denkt an Andy, ihren Vater, an das, was passiert, wenn jemand sie sieht. Die Kapitel zeigen: Verstehen kommt durch Zuhören — nicht durch Urteilen.</p>
+      <div class="alert alert-green">
+        <span class="alert-icon">✅</span>
+        <span><strong>Turning Point:</strong> Aidans Geständnis über seine Mutter ist der emotionale Kern des ersten Buchteils. Er wählt zum ersten Mal Verbindung statt Isolation.</span>
+      </div>
+      <div class="alert alert-info" style="margin-top:.4rem">
+        <span class="alert-icon">💡</span>
+        <span><strong>Thema sichtbar:</strong> In diesen Kapiteln werden Grief, Identity und Hope besonders deutlich. Beide kämpfen mit dem, wer sie sein sollen — und wer sie wirklich sind.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="chapter-block">
+    <div class="chapter-header" onclick="toggleChap(this)">
+      <span class="chapter-title">⚠️ Druck von allen Seiten</span>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="chapter-range">Kap. 23–30</span>
+        <span class="chevron">▶</span>
+      </div>
+    </div>
+    <div class="chapter-body">
+      <p><strong>Seans Radikalisierung eskaliert.</strong> Was am Anfang wie politisches Engagement aussah, wird jetzt konkreter und gefährlicher: Sean hat Kontakt zu Männern, die Aktionen planen. Er versucht, Aidan einzubinden — erst als Fürsorge verkleidet ("du musst wissen, wer du bist"), dann als direkter Druck. Aidan weigert sich, aber die Situation ist schwieriger als ein einfaches "Nein". Sean ist sein Bruder — und die einzige Familie, die Aidan noch wirklich hat.</p>
+      <p>Auf Ionas Seite wird <strong>ihr Vater</strong> zunehmend misstrauisch. Sie ist oft weg, gibt vage Antworten, und ihr Vater — als Polizist daran gewöhnt, Menschen zu lesen — merkt, dass etwas nicht stimmt. Er fragt nach. Iona lügt weiter, aber die Lügen werden schwerer.</p>
+      <p><strong>Andy</strong> ist ein weiteres Risiko. Er weiß, dass Iona beim Angriff war. Er kennt Aidans Gesicht. Und er ist tief in der loyalistischen Jugendkultur verwurzelt — seine Schweigsamkeit ist nicht selbstverständlich. In diesen Kapiteln gibt es Momente, wo der Leser das Gefühl hat: Andy weiß mehr, als er zeigt.</p>
+      <p>Aidan und Iona reden miteinander über die Schwierigkeiten. Sie wissen, dass sie auf einem Pulverfass sitzen. Dennoch halten sie an ihrer Verbindung fest — was an sich ein Akt des Mutes ist. Es ist nicht romantische Naivität, sondern eine bewusste Entscheidung gegen das System.</p>
+      <p>Am Ende von Kapitel 30 ist die Situation ungelöst. Kein Happy End, kein Zusammenbruch — aber das Gefühl, dass sich etwas zuspitzt. Die drei Spannungsstränge (Sean, Ionas Vater, Andy) laufen auf eine unvermeidliche Konfrontation zu.</p>
+      <div class="alert alert-red">
+        <span class="alert-icon">🚨</span>
+        <span><strong>Ende Kap. 30:</strong> Der Roman endet bewusst offen — kein Abschluss, sondern ein Cliffhanger-Gefühl. Das ist die Botschaft: Versöhnung ist ein Prozess, kein Moment.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORISCHER KONTEXT -->
+  <div class="chapter-block">
+    <div class="chapter-header" onclick="toggleChap(this)">
+      <span class="chapter-title">🏛️ Historischer Hintergrund — The Troubles</span>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="chapter-range">Kontext</span>
+        <span class="chevron">▶</span>
+      </div>
+    </div>
+    <div class="chapter-body">
+      <p><strong>The Troubles</strong> (ca. 1968–1998) war ein jahrzehntelanger Bürgerkonflikt in Nordirland zwischen der überwiegend protestantisch-loyalistischen Bevölkerung (die zu Großbritannien gehören wollte) und der überwiegend katholisch-republikanischen Bevölkerung (die eine Wiedervereinigung mit der Republik Irland anstrebte).</p>
+      <p>Der Konflikt kostete über 3.500 Menschen das Leben — Soldaten, Paramilitärs und Zivilisten. Paramilitärische Gruppen auf beiden Seiten (IRA auf republikanischer, UVF/UDA auf loyalistischer Seite) verübten Bombenanschläge, Attentate und Terrorakte.</p>
+      <p>Das <strong>Karfreitagsabkommen 1998</strong> (Good Friday Agreement) beendete offiziell den bewaffneten Konflikt — aber nicht die kulturellen und sozialen Spaltungen. Derry/Londonderry ist ein gutes Beispiel: Selbst der Name ist politisch geladen (Nationalisten sagen "Derry", Unionisten "Londonderry").</p>
+      <div class="alert alert-info">
+        <span class="alert-icon">💡</span>
+        <span><strong>Warum wichtig für die Klausur:</strong> Der Angriff auf Aidan und Seans Radikalisierung machen nur Sinn, wenn man versteht, dass dieser Hass nicht aus dem Nichts kommt — er ist das Erbe von Jahrzehnten. Das ist genau das, was der Roman zeigen will.</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Quick Overview — 1 Satz pro Phase</h3>
+  <div class="card card-accent-left">
+    <p><strong>Kap. 1–5:</strong> Aidan wird auf der Peace Bridge von Loyalisten angegriffen; Iona rettet ihn, indem sie den Angriff filmt und die Täter konfrontiert.</p>
+    <p style="margin-top:.4rem"><strong>Kap. 6–12:</strong> Iona gibt das Handy zurück; trotz Misstrauen treffen sich beide auf neutralem Boden und lernen sich kennen, während Seans Radikalisierung beginnt.</p>
+    <p style="margin-top:.4rem"><strong>Kap. 13–22:</strong> Ihre Verbindung vertieft sich — Aidan öffnet sich über seine tote Mutter; Paddy der Maler hilft ihm, die Vergangenheit zu verarbeiten.</p>
+    <p style="margin-top:.4rem"><strong>Kap. 23–30:</strong> Sean versucht Aidan in paramilitärische Aktivitäten zu ziehen; Ionas Vater wird misstrauisch — die Geheimbeziehung steht kurz vor der Entdeckung.</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════ CHARAKTERE ══════════════════ -->
+<div id="chars" class="panel">
+  <h2>Charaktere</h2>
+
+  <div class="char-grid">
+    <div class="char-card">
+      <div class="char-name aidan">Aidan</div>
+      <div style="margin-bottom:.6rem">
+        <span class="badge b-blue">Katholisch</span>
+        <span class="badge b-red">Republikanisch</span>
+        <span class="badge b-warn">18 Jahre</span>
+      </div>
+      <ul>
+        <li>Vater: ehemaliger politischer Gefangener, abwesend</li>
+        <li>Mutter: an Krebs gestorben → er trauert tief darum</li>
+        <li>Bruder Sean: wird radikal</li>
+        <li>Nan: liebevolle Großmutter, ahnt mehr als sie sagt</li>
+        <li>Stil: sarkastisch, schlagfertig, schwarzer Humor — aber das ist Schutz</li>
+        <li>Ziel: Derry verlassen, irgendwo neu anfangen</li>
+        <li>Trauma: gewalttätiger, abwesender Vater</li>
+      </ul>
+    </div>
+    <div class="char-card">
+      <div class="char-name iona">Iona</div>
+      <div style="margin-bottom:.6rem">
+        <span class="badge b-green">Protestantisch</span>
+        <span class="badge b-blue">Britisch</span>
+        <span class="badge b-warn">18 Jahre</span>
+      </div>
+      <ul>
+        <li>Vater: Polizist — streng, konservativ</li>
+        <li>Bruder John: ebenfalls bei der Polizei</li>
+        <li>Bruder Andy: in Loyalist-Blaskapelle, war beim Angriff dabei</li>
+        <li>Gläubig, aber hinterfragt ererbte Vorurteile</li>
+        <li>Ziel: Queen's University Belfast (Studium)</li>
+        <li>Stil: besonnen, mutig, unabhängig im Denken</li>
+        <li>Handelt instinktiv moralisch richtig (Angriff stoppen)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Aidan's Entwicklung — Character Arc</h3>
+  <div class="card card-accent-blue">
+    <div class="arc-row">
+      <span class="badge b-red">Kap. 1–5</span>
+      <span class="arc-arrow">→</span>
+      <span style="font-size:13px">Verschlossen, wütend, will fliehen. Verarbeitet Trauer durch Zynismus.</span>
+    </div>
+    <div class="arc-row">
+      <span class="badge b-warn">Kap. 6–15</span>
+      <span class="arc-arrow">→</span>
+      <span style="font-size:13px">Erste Verbindung zu Iona — Misstrauen weicht langsam Neugier. Gespräche mit Paddy öffnen seine Sicht.</span>
+    </div>
+    <div class="arc-row">
+      <span class="badge b-blue">Kap. 16–22</span>
+      <span class="arc-arrow">→</span>
+      <span style="font-size:13px">Emotional vulnerability: Er erzählt Iona von seiner Mutter. Erster echter Wendepunkt.</span>
+    </div>
+    <div class="arc-row">
+      <span class="badge b-green">Kap. 23–30</span>
+      <span class="arc-arrow">→</span>
+      <span style="font-size:13px">Widersetzt sich Sean's Druck. Zeigt Rückgrat — wählt einen anderen Weg als seine Familie erwartet.</span>
+    </div>
+    <div class="alert alert-green" style="margin-top:.5rem">
+      <span class="alert-icon">📌</span>
+      <span><strong>Kurz gesagt:</strong> Aidan entwickelt sich von <em>Vermeidung → Konfrontation → vorsichtiger Hoffnung</em>.</span>
+    </div>
+  </div>
+
+  <h3>Iona's Entwicklung — Character Arc</h3>
+  <div class="card card-accent-red">
+    <div class="arc-row">
+      <span class="badge b-green">Kap. 1–5</span>
+      <span class="arc-arrow">→</span>
+      <span style="font-size:13px">Instinktiv moralisch handelnd: Sie stoppt den Angriff ohne nachzudenken — zeigt ihren inneren Kompass, noch bevor sie Aidan kennt.</span>
+    </div>
+    <div class="arc-row">
+      <span class="badge b-warn">Kap. 6–12</span>
+      <span class="arc-arrow">→</span>
+      <span style="font-size:13px">Vorsichtig, aber neugierig. Sie trifft sich mit Aidan, obwohl sie weiß, wie gefährlich das ist — erste bewusste Entscheidung gegen die Erwartungen ihrer Community.</span>
+    </div>
+    <div class="arc-row">
+      <span class="badge b-blue">Kap. 13–22</span>
+      <span class="arc-arrow">→</span>
+      <span style="font-size:13px">Innerer Konflikt: Gefühle für Aidan wachsen, aber Loyalität zur Familie und Angst vor den Konsequenzen wächst gleichzeitig. Sie hinterfragt ererbte Vorurteile aktiv.</span>
+    </div>
+    <div class="arc-row">
+      <span class="badge b-red">Kap. 23–30</span>
+      <span class="arc-arrow">→</span>
+      <span style="font-size:13px">Unter wachsendem Druck (Vater, Andy) hält sie an der Verbindung zu Aidan fest — eine stille, aber mutige Form von Rebellion. Ihr Glaube und ihre Unabhängigkeit stärken sie.</span>
+    </div>
+    <div class="alert alert-red" style="margin-top:.5rem">
+      <span class="alert-icon">📌</span>
+      <span><strong>Kurz gesagt:</strong> Iona entwickelt sich von <em>instinktiver Courage → bewusstem Zweifel → stiller Rebellion gegen das System</em>.</span>
+    </div>
+  </div>
+
+  <div class="card" style="border:1px solid var(--border);margin-bottom:.8rem">
+    <h4 style="margin-top:0">Aidan vs. Iona — Der Unterschied in ihrer Entwicklung</h4>
+    <p style="font-size:13px;color:var(--text-muted)">Aidan muss sich <strong style="color:var(--accent2)">öffnen</strong> — er beginnt verschlossen und lernt Verletzlichkeit. Iona ist von Anfang an offen und mutig, muss aber lernen, <strong style="color:var(--accent4)">unter Druck standzuhalten</strong>. Aidan's Arc ist intern (emotionale Entwicklung), Iona's Arc ist extern (Widerstand gegen gesellschaftlichen Druck). Zusammen ergänzen sie sich — er gibt ihr emotionale Tiefe, sie gibt ihm Mut.</p>
+  </div>
+
+  <h3>Nebenfiguren</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4>Sean</h4>
+      <p style="font-size:13px">Aidans älterer Bruder. Repräsentiert die Gefahr der Radikalisierung — wie das Erbe der Troubles junge Menschen noch immer in Gewalt zieht. Er ist nicht böse, sondern verlorengegangen.</p>
+    </div>
+    <div class="card">
+      <h4>Paddy der Maler</h4>
+      <p style="font-size:13px">Weiser älterer Mann, der die Troubles selbst erlebt hat. Mentor für Aidan — ohne zu moralisieren. Gibt Aidan historischen Kontext und zeigt, dass Veränderung möglich ist.</p>
+    </div>
+    <div class="card">
+      <h4>Nan</h4>
+      <p style="font-size:13px">Aidans Großmutter. Warmherzig und feinfühlig. Sie gibt Aidan emotionalen Halt, auch wenn sie nicht alles weiß.</p>
+    </div>
+    <div class="card">
+      <h4>Andy</h4>
+      <p style="font-size:13px">Ionas jüngerer Bruder. War beim Angriff dabei — ein Loyalist in einer Blaskapelle. Sein Wissen ist eine ständige Bedrohung für Ionas Geheimnis.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════ THEMEN ══════════════════ -->
+<div id="themes" class="panel">
+  <h2>Hauptthemen</h2>
+
+  <div class="card card-accent-red">
+    <h4>1. Sectarianism & Prejudice (Sektierertum & Vorurteile)</h4>
+    <p>Das Kernthema. Katholiken vs. Protestanten, Republikaner vs. Loyalisten — diese Trennung ist nicht nur historisch, sondern lebt in Familien, Vierteln und Köpfen weiter. Der Angriff in Kap. 1 zeigt, dass trotz des Karfreitagsabkommens physische Gewalt aus Religionshass noch immer real ist.</p>
+    <p>Wichtig: Die Vorurteile werden <em>weitergegeben</em> — Kinder lernen sie von Eltern. Aidan und Iona fragen sich, ob sie dieser Logik entkommen können.</p>
+  </div>
+
+  <div class="card card-accent-blue">
+    <h4>2. Identity & Belonging (Identität & Zugehörigkeit)</h4>
+    <p>Beiden wird eine Identität aufgezwungen: Aidan "muss" republikanisch sein, Iona "muss" loyalistisch-protestantisch sein. Beide hinterfragen das. Die Frage des Romans: Kann man selbst bestimmen, wer man ist — oder ist man das Produkt seiner Community?</p>
+    <div class="phrase">Iona: "The attitudes hadn't changed, just the tools. We fought with culture now, not guns."</div>
+  </div>
+
+  <div class="card card-accent-warn" style="border-left-color: var(--accent);">
+    <h4>3. Love Across the Divide (Romeo & Juliet Motif)</h4>
+    <p>Der Roman ist bewusst als modernes Romeo und Julia konstruiert — zwei Jugendliche aus verfeindeten Lagern. Die Autorin bestätigt das in ihrem Author's Note. Wichtig: Es ist keine reine Liebesgeschichte — die politische Dimension ist genauso wichtig wie das Romantische.</p>
+    <p>Besonders: Beide wurden am selben Tag geboren (symbolisch: sie sind zwei Seiten derselben Coin).</p>
+  </div>
+
+  <div class="card card-accent-green">
+    <h4>4. Grief & Trauma (Trauer & Trauma)</h4>
+    <p>Aidan trauert um seine Mutter und trägt das Trauma seines abwesend-gewalttätigen Vaters. Diese Wunden formen seine verschlossene Persönlichkeit. Erst durch Iona und Paddy beginnt er, sie zu verarbeiten. Trauer ist ein Motor seiner Entwicklung.</p>
+  </div>
+
+  <div class="card card-accent-red">
+    <h4>5. Radicalisation & Legacy of the Troubles</h4>
+    <p>Seans Storyline zeigt, wie paramilitärische Kultur weiterlebt. Die Troubles sind offiziell vorbei — aber ihre Logik existiert weiter in Familien, die Hass weitergeben. Sean ist ein Warnsignal: Er zeigt, was aus Aidan werden könnte, wenn er den falschen Weg wählt.</p>
+  </div>
+
+  <div class="card card-accent-green">
+    <h4>6. Hope & Reconciliation (Hoffnung & Versöhnung)</h4>
+    <p>Der Gegengewicht zu allem Dunklen. Die Peace Bridge ist ein Symbol — sie verbindet bildlich und buchstäblich die zwei Seiten. Aidan und Ioanas Beziehung ist an sich ein Akt der Hoffnung. Dass eine neue Generation besser sein könnte, ist das zentrale Versprechen des Romans.</p>
+  </div>
+
+  <h3>Themen auf einen Blick</h3>
+  <div class="adj-grid">
+    <span class="adj-badge neg">Sectarianism</span>
+    <span class="adj-badge neg">Prejudice</span>
+    <span class="adj-badge neg">Radicalisation</span>
+    <span class="adj-badge neg">Violence</span>
+    <span class="adj-badge neut">Identity</span>
+    <span class="adj-badge neut">Grief</span>
+    <span class="adj-badge neut">Belonging</span>
+    <span class="adj-badge neut">Secrecy</span>
+    <span class="adj-badge pos">Hope</span>
+    <span class="adj-badge pos">Reconciliation</span>
+    <span class="adj-badge pos">Love</span>
+    <span class="adj-badge pos">Change</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════ KEY SCENES ══════════════════ -->
+<div id="scenes" class="panel">
+  <h2>Key Scenes</h2>
+
+  <div class="alert alert-info">
+    <span class="alert-icon">💡</span>
+    <span>Diese 6 Szenen musst du kennen. Für jede: Was passiert, warum ist es wichtig, welches Thema zeigt es.</span>
+  </div>
+
+  <div class="scene-card">
+    <div class="scene-num">1</div>
+    <div class="scene-body">
+      <div class="scene-chap">Kapitel 1–2</div>
+      <div class="scene-title">Der Angriff auf der Peace Bridge</div>
+      <p style="font-size:13px">Aidan irrt betrunken in ein protestantisches Gebiet. Eine Gruppe Loyalisten erkennt ihn und schlägt ihn zusammen. Iona filmt es und stellt die Angreifer — sie rettet ihm das Leben.</p>
+      <div class="scene-sig">
+        <strong>Themen:</strong> Sectarianism, Violence, Hope (Iona's Courage)<br>
+        <strong>Wichtig weil:</strong> Inciting incident — ohne diese Szene gibt es keine Geschichte. Zeigt sofort den Kern des Konflikts.
+      </div>
+    </div>
+  </div>
+
+  <div class="scene-card">
+    <div class="scene-num">2</div>
+    <div class="scene-body">
+      <div class="scene-chap">Kapitel 7–8</div>
+      <div class="scene-title">Erstes Treffen auf neutralem Boden</div>
+      <p style="font-size:13px">Iona gibt Aidan sein Handy zurück. Erstes direktes Gespräch — vorsichtig, misstrauisch, aber neugierig. Die Konversation ist holprig, aber ehrlich.</p>
+      <div class="scene-sig">
+        <strong>Themen:</strong> Prejudice, Identity, Belonging<br>
+        <strong>Wichtig weil:</strong> Der erste Schritt über die unsichtbare Grenze hinweg. Zeigt, dass echte Kommunikation möglich ist.
+      </div>
+    </div>
+  </div>
+
+  <div class="scene-card">
+    <div class="scene-num">3</div>
+    <div class="scene-body">
+      <div class="scene-chap">Kapitel ~17–18</div>
+      <div class="scene-title">Aidan erzählt von seiner Mutter</div>
+      <p style="font-size:13px">Aidan öffnet sich gegenüber Iona über den Tod seiner Mutter — das erste Mal seit langem zeigt er echte Verletzlichkeit. Iona hört zu, ohne zu urteilen.</p>
+      <div class="scene-sig">
+        <strong>Themen:</strong> Grief, Trust, Character Development<br>
+        <strong>Wichtig weil:</strong> Wendepunkt in Aidans Arc. Zeigt seine Fähigkeit zu Wandel.
+      </div>
+    </div>
+  </div>
+
+  <div class="scene-card">
+    <div class="scene-num">4</div>
+    <div class="scene-body">
+      <div class="scene-chap">Kapitel ~20–24</div>
+      <div class="scene-title">Sean unter Druck auf Aidan</div>
+      <p style="font-size:13px">Sean versucht Aidan in republikanische paramilitärische Aktivitäten hineinzuziehen. Aidan widersetzt sich — ein schwieriger Moment der Wahl.</p>
+      <div class="scene-sig">
+        <strong>Themen:</strong> Radicalisation, Legacy of Troubles, Identity<br>
+        <strong>Wichtig weil:</strong> Zeigt den Generationenkonflikt und Aidans aktive Entscheidung, anders zu sein als sein Bruder.
+      </div>
+    </div>
+  </div>
+
+  <div class="scene-card">
+    <div class="scene-num">5</div>
+    <div class="scene-body">
+      <div class="scene-chap">Verteilt über mehrere Kapitel</div>
+      <div class="scene-title">Gespräche mit Paddy dem Maler</div>
+      <p style="font-size:13px">Aidan trifft Paddy regelmäßig — ein alter Mann, der die Troubles erlebt hat. Paddy gibt keine einfachen Antworten, stellt aber die richtigen Fragen.</p>
+      <div class="scene-sig">
+        <strong>Themen:</strong> Legacy, Hope, Change, Grief<br>
+        <strong>Wichtig weil:</strong> Paddys Rolle als Mentor zeigt, dass ältere Generationen Brücken bauen können statt Mauern.
+      </div>
+    </div>
+  </div>
+
+  <div class="scene-card">
+    <div class="scene-num">6</div>
+    <div class="scene-body">
+      <div class="scene-chap">Kap. 25–30</div>
+      <div class="scene-title">Die Beziehung wird gefährdet</div>
+      <p style="font-size:13px">Ionas Vater wird misstrauisch. Andy weiß möglicherweise mehr als er zeigt. Die Geheimbeziehung ist instabil. Beide spüren, dass es nicht ewig so weitergehen kann.</p>
+      <div class="scene-sig">
+        <strong>Themen:</strong> Secrecy, Love, Conflict, Family pressure<br>
+        <strong>Wichtig weil:</strong> Treibt die Spannung auf den Höhepunkt — Cliffhanger-Energie am Ende von Kap. 30.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════ AUFGABENTYPEN ══════════════════ -->
+<div id="tasks" class="panel">
+  <h2>Aufgabentypen — Schritt für Schritt</h2>
+
+  <div class="card card-accent-left">
+    <h4>📋 Summary (Zusammenfassung)</h4>
+    <p><strong>Was ist es?</strong> Du fasst einen Auszug oder das gesamte Buch zusammen. Keine Meinung, nur Fakten.</p>
+    <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Intro:</strong> Wo, wer, wann? (Setting + Hauptfigur einführen)</div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Hauptereignisse:</strong> Was passiert? Chronologisch, nur das Wichtigste.</div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Outcome:</strong> Wie endet es / was ist das Resultat?</div></div>
+    <div class="alert alert-warn">
+      <span class="alert-icon">⚠️</span>
+      <span><strong>Regeln:</strong> Present tense! Keine Zitate. Keine persönliche Meinung. Kein "I think". ~150–200 Wörter typisch.</span>
+    </div>
+  </div>
+
+  <div class="card card-accent-blue">
+    <h4>🌫️ Atmosphere Analysis (Atmosphäre analysieren)</h4>
+    <p><strong>Was ist es?</strong> Du analysierst, welche Stimmung ein Text erzeugt — und WIE der Autor das macht.</p>
+    <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Name the atmosphere:</strong> "The author creates a tense / melancholic / hopeful atmosphere..."</div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Quote + analyse:</strong> Zitiere eine konkrete Stelle, benenne das sprachliche Mittel (imagery, word choice, short sentences, repetition...)</div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Connect:</strong> Was sagt das über Thema / Charakter aus?</div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Shift?</strong> Verändert sich die Atmosphäre? "The atmosphere shifts from... to... when..."</div></div>
+    <div class="alert alert-info">
+      <span class="alert-icon">💡</span>
+      <span><strong>Nützliche Devices:</strong> imagery, metaphor, simile, short sentences (tension!), long sentences (reflection), repetition, dark/light vocabulary, sound words.</span>
+    </div>
+  </div>
+
+  <div class="card card-accent-green">
+    <h4>👁️ Perspective Rewrite (Perspektive wechseln)</h4>
+    <p><strong>Was ist es?</strong> Du schreibst einen Auszug in einer anderen Erzählerperspektive um — meist 1st person ↔ 3rd person.</p>
+    <div class="step"><div class="step-num">1</div><div class="step-text">Lies den Auszug sorgfältig — verstehe alle Ereignisse, Gefühle, Details.</div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text">Tausche Pronomen: I/me/my → he/she/his/her ODER he/she → I/my/me</div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text">Passe Verben an: "I thought" → "He thought" / "She felt" → "I felt"</div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-text">Bei 3rd→1st: Du darfst innere Gedanken hinzufügen, die man aus 3rd person nicht wissen würde.</div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-text">Gleicher Zeitform (tense) wie Original bleiben!</div></div>
+    <div class="alert alert-warn">
+      <span class="alert-icon">⚠️</span>
+      <span><strong>Wichtig:</strong> Ereignisse NICHT ändern. Nur die Perspektive. Dieselben Fakten, andere Sicht.</span>
+    </div>
+    <div class="phrase">1st: "I crossed the bridge, heart pounding." → 3rd: "He crossed the bridge, his heart pounding."</div>
+    <div class="phrase">3rd: "She stopped and filmed the attack." → 1st: "I stopped. My hands were shaking, but I pressed record."</div>
+  </div>
+
+  <div class="card card-accent-red">
+    <h4>🗣️ Comment / Assess (Stellungnahme / Erörterung)</h4>
+    <p><strong>Was ist es?</strong> Du gibst deine begründete Meinung zu einem Thema / einer These. Strukturiert, mit Argumenten für und gegen.</p>
+    <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Intro:</strong> Thema einführen, eigene Position klar benennen.</div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Argument 1:</strong> Dein stärkstes Argument + Beispiel aus dem Buch.</div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Argument 2:</strong> Weiterer Punkt + Bezug zum Roman.</div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Counter-argument:</strong> "On the other hand..." — zeigt, dass du differenziert denkst.</div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-text"><strong>Conclusion:</strong> Wiederhole deine Position, kurz und klar.</div></div>
+    <div class="alert alert-green">
+      <span class="alert-icon">✅</span>
+      <span><strong>Pro-Tipp:</strong> Verbinde immer mit dem Buch! "This is shown in the novel when Aidan..." — das zeigt Textkenntnis.</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════ MUSTERANTWORTEN ══════════════════ -->
+<div id="examples" class="panel">
+  <h2>Musterantworten</h2>
+
+  <h3>📋 Beispiel: Summary (Kap. 1–5)</h3>
+  <div class="example-block">
+    <div class="example-label">Muster · Summary · ~160 Wörter</div>
+    <p><span class="highlight">Guard Your Heart</span> is set in Derry, Northern Ireland, in the summer of 2016. The story follows two eighteen-year-olds: Aidan, a Catholic boy from a Republican family, and Iona, a Protestant girl from a Loyalist background.</p>
+    <p>The novel opens with Aidan attending a post-exam party. Drunk and disoriented, he wanders across the Peace Bridge into a Protestant area. A group of Loyalist youths recognise him as Catholic and attack him violently. <span class="highlight">Iona, who happens to be nearby with her younger brother Andy, witnesses the attack.</span> She films it on Aidan's phone and confronts the attackers, forcing them to stop. She then leaves before Aidan regains consciousness.</p>
+    <p>Later, Iona contacts Aidan to return his phone. They arrange to meet on neutral ground — <span class="highlight">a fragile first step across the divide that separates their communities.</span> Despite mutual distrust, a cautious curiosity begins to form between them.</p>
+  </div>
+
+  <hr class="sep">
+
+  <h3>🌫️ Beispiel: Atmosphere Analysis</h3>
+  <div class="example-block">
+    <div class="example-label">Muster · Atmosphere · Angriffs-Szene</div>
+    <p>In the opening chapters of <em>Guard Your Heart</em>, Sue Divin creates a <span class="highlight">tense and threatening atmosphere</span> that immediately establishes the dangers of sectarian division in Derry.</p>
+    <p>The author uses <span class="highlight2">short, fragmented sentences</span> to mirror Aidan's panic and disorientation during the attack: the rapid pace forces the reader to feel the urgency and violence of the moment. The <span class="highlight">dark setting</span> — a deserted area at night — reinforces the sense of vulnerability and isolation.</p>
+    <p>Furthermore, the vocabulary is <span class="highlight2">deliberately aggressive and physical</span>: words associated with force and pain dominate the passage, which creates an oppressive, threatening mood. This reflects the novel's central theme of sectarian violence — the atmosphere suggests that for Aidan, crossing an invisible boundary is literally life-threatening.</p>
+    <p><span class="highlight">The atmosphere shifts</span> when Iona appears: her calm, decisive actions introduce a note of hope into an otherwise threatening scene, foreshadowing the possibility of reconciliation across the divide.</p>
+  </div>
+
+  <hr class="sep">
+
+  <h3>👁️ Beispiel: Perspective Rewrite</h3>
+  <div class="grid2">
+    <div>
+      <div class="example-label">Original · 1st person (Aidan)</div>
+      <div class="example-block">
+        I stumbled across the bridge, not thinking about where I was going. The cold air hit my face. Then I heard footsteps behind me. I turned, but it was already too late. I felt a sharp pain and everything went dark.
+      </div>
+    </div>
+    <div>
+      <div class="example-label">Rewritten · 3rd person</div>
+      <div class="example-block">
+        He stumbled across the bridge, not thinking about where he was going. The cold air hit his face. Then he heard footsteps behind him. He turned, but it was already too late. He felt a sharp pain and everything went dark.
+      </div>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div>
+      <div class="example-label">Original · 3rd person (Iona)</div>
+      <div class="example-block">
+        She stood frozen for a second, then raised the phone and pressed record. Her brother pulled at her arm, but she shook him off. She had to do something.
+      </div>
+    </div>
+    <div>
+      <div class="example-label">Rewritten · 1st person</div>
+      <div class="example-block">
+        I stood frozen for a second, then raised the phone and pressed record. My hands were trembling, but I had to do it. Andy grabbed my arm, but I shook him off. I couldn't just stand there — I had to do something.
+      </div>
+    </div>
+  </div>
+  <div class="alert alert-green" style="margin-top:.8rem">
+    <span class="alert-icon">✅</span>
+    <span>Bei 3rd→1st darfst du innere Gedanken hinzufügen ("My hands were trembling") — das ist sogar gut, weil es zeigt, dass du die Figur verstehst!</span>
+  </div>
+
+  <hr class="sep">
+
+  <h3>🗣️ Beispiel: Comment / Assess</h3>
+  <div class="alert alert-info" style="margin-bottom:.6rem">
+    <span class="alert-icon">💡</span>
+    <span>Beispielthese: <em>"Young people in Derry cannot escape the prejudices of their parents."</em> — Beurteile diese These.</span>
+  </div>
+  <div class="example-block">
+    <div class="example-label">Muster · Comment / Assess · ~200 Wörter</div>
+    <p>The question of whether young people can overcome inherited prejudice is central to <em>Guard Your Heart</em>. <span class="highlight">In my opinion, the novel suggests that escape is possible, but it requires conscious effort and comes at a great personal cost.</span></p>
+    <p>This is supported by Aidan and Iona's relationship. Both are raised in communities with deeply rooted sectarian views, yet they choose to see each other as individuals rather than as representatives of the enemy. <span class="highlight">Aidan, for example, gradually moves away from the Republican narrative he grew up with,</span> particularly through his conversations with Paddy and his connection to Iona.</p>
+    <p>However, <span class="highlight2">Sean's storyline demonstrates the opposite: radicalisation shows how powerfully community and family expectations can pull young people backwards.</span> The pressure Aidan faces from his brother illustrates that breaking free from inherited prejudice is not simple or automatic.</p>
+    <p><span class="highlight">On the other hand,</span> one could argue that the system itself makes change extremely difficult — the characters are surrounded by symbols, geography, and family ties that constantly reinforce division.</p>
+    <p><span class="highlight">Nevertheless, I believe</span> that Divin's message is ultimately hopeful: the novel implies that the next generation has a choice, and that choosing differently — as Aidan and Iona do — is itself a form of courage.</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════ PHRASEN ══════════════════ -->
+<div id="phrases" class="panel">
+  <h2>Nützliche Phrasen</h2>
+
+  <h3>📋 For Summaries</h3>
+  <div class="phrase">The novel is set in Derry, Northern Ireland, in the summer of 2016.</div>
+  <div class="phrase">The story follows Aidan, an eighteen-year-old Catholic boy, who...</div>
+  <div class="phrase">As a result of this, / Following this event, / This leads to...</div>
+  <div class="phrase">The chapter ends with / By the end of the extract, it becomes clear that...</div>
+  <div class="phrase">In the opening chapters, the reader is introduced to...</div>
+  <div class="phrase">The conflict between Aidan and Sean shows that...</div>
+
+  <h3>🌫️ For Atmosphere Analysis</h3>
+  <div class="phrase">The author creates a <strong>[tense / oppressive / melancholic / hopeful]</strong> atmosphere by...</div>
+  <div class="phrase">The use of <strong>[short sentences / dark imagery / repetition / sound words]</strong> suggests that...</div>
+  <div class="phrase">This conveys a sense of <strong>[danger / isolation / longing / hope]</strong> because...</div>
+  <div class="phrase">The atmosphere shifts from... to... when Iona intervenes, suggesting that...</div>
+  <div class="phrase">The setting of the Peace Bridge at night reinforces the theme of...</div>
+  <div class="phrase">Through the use of [device], Divin highlights the vulnerability of...</div>
+
+  <h3>👁️ For Perspective Rewrite</h3>
+  <div class="phrase">1st → 3rd: I / me / my → <strong>he / him / his</strong> OR <strong>she / her / her</strong></div>
+  <div class="phrase">3rd → 1st: he/she / him/her → <strong>I / me / my</strong></div>
+  <div class="phrase">Extra inner thought (3rd→1st): "I thought...", "I couldn't help but wonder...", "My heart raced when..."</div>
+  <div class="phrase">Keep the same tense as the original text.</div>
+
+  <h3>🗣️ For Comment / Opinion</h3>
+  <div class="phrase">In my opinion, / I strongly believe that... / I am convinced that...</div>
+  <div class="phrase">This is supported by the fact that in the novel, Aidan/Iona...</div>
+  <div class="phrase">On the other hand, one could argue that...</div>
+  <div class="phrase">Nevertheless, the novel clearly shows that...</div>
+  <div class="phrase">In conclusion, / To sum up, Divin's message seems to be that...</div>
+  <div class="phrase">This is best illustrated by the scene in which...</div>
+
+  <h3>👤 For Character Analysis</h3>
+  <div class="phrase">Aidan is presented as a complex character who...</div>
+  <div class="phrase">Throughout the novel, Aidan develops from [closed and angry] to [open and hopeful].</div>
+  <div class="phrase">Iona's actions reveal that she is courageous despite the pressure of her community.</div>
+  <div class="phrase">The contrast between Aidan and Iona highlights the theme of...</div>
+  <div class="phrase">Sean represents the danger of radicalisation and the legacy of the Troubles.</div>
+
+  <h3>💡 Atmosphere Adjectives</h3>
+  <div class="adj-grid">
+    <span class="adj-badge neg">tense</span>
+    <span class="adj-badge neg">oppressive</span>
+    <span class="adj-badge neg">threatening</span>
+    <span class="adj-badge neg">dark</span>
+    <span class="adj-badge neg">hostile</span>
+    <span class="adj-badge neg">violent</span>
+    <span class="adj-badge neut">melancholic</span>
+    <span class="adj-badge neut">haunting</span>
+    <span class="adj-badge neut">charged</span>
+    <span class="adj-badge neut">uneasy</span>
+    <span class="adj-badge neut">fragile</span>
+    <span class="adj-badge neut">uncertain</span>
+    <span class="adj-badge pos">hopeful</span>
+    <span class="adj-badge pos">tentative</span>
+    <span class="adj-badge pos">cautious</span>
+    <span class="adj-badge pos">warm</span>
+  </div>
+
+  <h3>🔗 Useful Connectives</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4 style="font-size:12px;color:var(--text-muted);margin-bottom:.4rem">Adding</h4>
+      <div class="phrase">Furthermore, / Moreover, / In addition,</div>
+      <div class="phrase">Not only... but also...</div>
+    </div>
+    <div class="card">
+      <h4 style="font-size:12px;color:var(--text-muted);margin-bottom:.4rem">Contrasting</h4>
+      <div class="phrase">However, / Nevertheless, / On the other hand,</div>
+      <div class="phrase">Despite this, / Although...</div>
+    </div>
+    <div class="card">
+      <h4 style="font-size:12px;color:var(--text-muted);margin-bottom:.4rem">Explaining</h4>
+      <div class="phrase">This suggests that... / This implies that...</div>
+      <div class="phrase">As a result, / Consequently,</div>
+    </div>
+    <div class="card">
+      <h4 style="font-size:12px;color:var(--text-muted);margin-bottom:.4rem">Concluding</h4>
+      <div class="phrase">In conclusion, / To sum up,</div>
+      <div class="phrase">Overall, the novel conveys...</div>
+    </div>
+  </div>
+
+  <div class="alert alert-green" style="margin-top:1rem">
+    <span class="alert-icon">🌟</span>
+    <span><strong>Klausur-Tipp:</strong> Immer den Romantext einbeziehen! Selbst wenn du dir nicht 100% sicher bist, sag "This is shown when Aidan/Iona..." — das zeigt Textkenntnis und gibt Punkte.</span>
+  </div>
+</div>
+
+<!-- ══════════════════ QUIZ ══════════════════ -->
+<div id="quiz" class="panel">
+  <h2>🧠 Quiz — Guard Your Heart</h2>
+  <div class="alert alert-info" style="margin-bottom:1rem">
+    <span class="alert-icon">ℹ️</span>
+    <span>57 Fragen insgesamt. Jede Runde bekommst du 10 zufällige Fragen — nach jeder Runde kommen andere! Kategorien: Plot, Charaktere, Themen, Aufgaben.</span>
+  </div>
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem">
+    <div id="quiz-inner" style="text-align:center;padding:2rem 0">
+      <div style="font-size:2rem;margin-bottom:.8rem">🧠</div>
+      <p style="color:var(--text-muted);font-size:14px;margin-bottom:1.2rem">Klicke auf den Tab, um das Quiz zu starten!</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<script>
+// ─── Navigation ───────────────────────────────────────────────────────────
+function show(id, el) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  if (id === 'quiz' && !quizInitialized) initQuiz();
+}
+function toggleChap(header) {
+  const body = header.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  header.classList.toggle('open', !isOpen);
+}
+
+// ─── Quiz Data ────────────────────────────────────────────────────────────
+const ALL_QUESTIONS = [
+  // ── PLOT ──────────────────────────────────────────────────────────────
+  { cat: 'Plot', q: 'Where and when is "Guard Your Heart" set?', opts: ['Belfast, 2014','Derry, summer 2016','Dublin, 2018','London, 2016'], a: 1, exp: 'The novel is set in Derry/Londonderry, Northern Ireland, in the summer of 2016.' },
+  { cat: 'Plot', q: 'Why does Aidan cross the Peace Bridge in Chapter 1?', opts: ['He is chasing someone','He is drunk and disoriented','He wants to meet Iona','He is looking for Sean'], a: 1, exp: 'After a post-exam party, Aidan wanders drunkenly across the Peace Bridge into a Protestant area.' },
+  { cat: 'Plot', q: 'How does Iona save Aidan during the attack?', opts: ['She calls the police','She films it and confronts the attackers','She pulls him away','She throws a stone at them'], a: 1, exp: 'Iona films the attack on Aidan\'s phone and directly confronts the Loyalist youths, forcing them to stop.' },
+  { cat: 'Plot', q: 'What does Iona do with Aidan\'s phone after the attack?', opts: ['She keeps it','She gives it to the police','She contacts Aidan to return it','She destroys it'], a: 2, exp: 'Iona uses the phone to contact Aidan and arranges to return it — the first step toward their relationship.' },
+  { cat: 'Plot', q: 'Where do Aidan and Iona first meet in person?', opts: ['On the Peace Bridge','At Iona\'s house','On neutral ground away from both communities','At school'], a: 2, exp: 'They arrange to meet on neutral territory — away from both Catholic and Protestant areas.' },
+  { cat: 'Plot', q: 'What is Sean doing as the novel progresses?', opts: ['Leaving Derry','Joining the police','Becoming radicalised in a Republican splinter group','Studying at university'], a: 2, exp: 'Sean\'s storyline shows him drifting into a Republican paramilitary splinter group — a key source of conflict.' },
+  { cat: 'Plot', q: 'What does Aidan tell Iona that marks his biggest emotional turning point?', opts: ['That he wants to leave Derry','About his dead mother','About Sean\'s radicalisation','That he hates the Troubles'], a: 1, exp: 'Aidan opening up about his mother\'s death is his first moment of real vulnerability — a major character development.' },
+  { cat: 'Plot', q: 'Who was present at the attack on Aidan in Chapter 1?', opts: ['Iona\'s father','Iona and her brother Andy','Sean and Aidan\'s father','Just Iona alone'], a: 1, exp: 'Iona\'s younger brother Andy was with her when she witnessed the attack — his knowledge is a threat to her secrecy later.' },
+  { cat: 'Plot', q: 'What is the state of Aidan and Iona\'s relationship at the end of Chapter 30?', opts: ['They have broken up','It is public and accepted','It is secret and increasingly fragile','They are engaged'], a: 2, exp: 'By Chapter 30, the relationship is still secret and under growing pressure from both families.' },
+  { cat: 'Plot', q: 'How does Aidan identify himself at Celtic football match when attacked?', opts: ['By speaking Irish','By his Celtic football shirt','By his accent','By a tattoo'], a: 1, exp: 'His Celtic FC shirt identifies him as Catholic to the Loyalist attackers — in Northern Ireland, football allegiance is deeply political.' },
+  { cat: 'Plot', q: 'Why can Aidan and Iona NOT meet openly in Derry?', opts: ['They are too young to go out','Their communities are divided and it would be dangerous for both','They dislike each other at first','They have school every day'], a: 1, exp: 'Both communities are deeply separated. If their families or neighbours knew, both could face serious consequences.' },
+  { cat: 'Plot', q: 'What does Sean try to pressure Aidan into doing in Chapters 23–30?', opts: ['Leaving Derry with him','Joining a Republican paramilitary group\'s activities','Giving up his relationship with Iona','Reporting the attack to the police'], a: 1, exp: 'Sean\'s radicalisation leads him to try drawing Aidan into actual paramilitary involvement — Aidan resists.' },
+  { cat: 'Plot', q: 'What event from the past haunts Aidan throughout the novel?', opts: ['A car accident','His father\'s imprisonment and his mother\'s death from cancer','Losing a football match','Being expelled from school'], a: 1, exp: 'Both his father\'s violent absence and his mother\'s death from cancer shape Aidan\'s grief and closed-off personality.' },
+  { cat: 'Plot', q: 'What does Iona\'s father begin to suspect in the later chapters?', opts: ['That Iona has been skipping school','That Iona is secretly meeting someone from across the divide','That Iona wants to leave the country','That Iona is involved with paramilitaries'], a: 1, exp: 'Iona\'s frequent absences and vague answers make her policeman father suspicious that something is going on.' },
+  { cat: 'Plot', q: 'What significant fact do Aidan and Iona share about their birthdays?', opts: ['They were born in the same hospital','They share the same birthday','They were both born on Good Friday','Their birthdays are exactly 6 months apart'], a: 1, exp: 'Both share the same birthday — a deliberate symbol by Divin that they are the same generation, divided only by inherited prejudice.' },
+  { cat: 'Plot', q: 'Why does Aidan want to leave Derry?', opts: ['He has a job offer abroad','He wants to escape his identity, grief and the pressure of his community','He is following Iona to university','He is afraid of Sean'], a: 1, exp: 'Derry represents everything painful for Aidan: his mother\'s death, his father\'s absence, the sectarian trap. He dreams of a fresh start.' },
+  { cat: 'Plot', q: 'What historical event forms the background of the novel?', opts: ['World War II','The Irish Famine','The Troubles and the Good Friday Agreement','Brexit'], a: 2, exp: 'The Troubles (1968–1998) and the 1998 Good Friday Agreement are the historical backdrop. The novel is set 18 years after peace was declared.' },
+  { cat: 'Plot', q: 'What does Paddy the Painter represent in the story?', opts: ['The dangers of the past','A bridge between generations — wisdom without judgment','Political extremism','The Catholic Church'], a: 1, exp: 'Paddy is a mentor figure who lived through the Troubles and helps Aidan see that a different path is possible, without lecturing him.' },
+  { cat: 'Plot', q: 'How does the novel end (at Chapter 30)?', opts: ['Aidan and Iona\'s relationship is discovered','With a cliffhanger — conflicts unresolved, building toward confrontation','Aidan leaves Derry','Sean is arrested'], a: 1, exp: 'The novel deliberately does not resolve its conflicts — it ends with tension building, suggesting reconciliation is a process, not a moment.' },
+
+  // ── CHARAKTERE ────────────────────────────────────────────────────────
+  { cat: 'Charaktere', q: 'What religion/political identity does Aidan belong to?', opts: ['Protestant and Loyalist','Catholic and Republican','Protestant and Republican','Catholic and Loyalist'], a: 1, exp: 'Aidan is Catholic and from a Republican background — he grew up on the nationalist side of the Derry divide.' },
+  { cat: 'Charaktere', q: 'What is Iona\'s family connection to the police?', opts: ['Her mother is a detective','Her father and brother John are police officers','Her uncle runs the station','She herself wants to join'], a: 1, exp: 'Iona\'s father and her brother John are both in the police — which makes her relationship with Aidan especially dangerous.' },
+  { cat: 'Charaktere', q: 'What happened to Aidan\'s mother?', opts: ['She left the family','She died of cancer','She moved to Dublin','She is in prison'], a: 1, exp: 'Aidan\'s mother died of cancer. Her death is a central source of his grief and closed-off personality.' },
+  { cat: 'Charaktere', q: 'Who is Paddy in the novel?', opts: ['Aidan\'s uncle','A wise older man who acts as Aidan\'s mentor','Iona\'s teacher','A Republican leader'], a: 1, exp: 'Paddy the Painter is an older man who lived through the Troubles. He helps Aidan gain perspective without moralising.' },
+  { cat: 'Charaktere', q: 'What is Iona\'s main goal for her future?', opts: ['To become a police officer','To leave Northern Ireland forever','To study at Queen\'s University Belfast','To get married'], a: 2, exp: 'Iona wants to study at Queen\'s University Belfast — a sign of her ambition and desire for independence.' },
+  { cat: 'Charaktere', q: 'How is Aidan\'s character best described at the START of the novel?', opts: ['Open, warm and trusting','Sarcastic, closed-off, desperate to escape','Confident and politically active','Quiet and content with life in Derry'], a: 1, exp: 'Early Aidan uses sarcasm and humour as a shield; he is grieving, angry, and wants to run away from his identity.' },
+  { cat: 'Charaktere', q: 'What role does Andy (Iona\'s brother) play in the plot?', opts: ['He helps Aidan and Iona meet secretly','He is a potential threat — he was at the attack and is in a Loyalist band','He is irrelevant to the main plot','He is Aidan\'s best friend'], a: 1, exp: 'Andy witnessed the attack and is in a Loyalist band — his knowledge of events is a constant threat to Iona\'s secret.' },
+  { cat: 'Charaktere', q: 'Which character arc best describes Aidan\'s development?', opts: ['Confident → broken → recovered','Closed & angry → open & vulnerable → tentative hope','Happy → tragic → hopeless','Radical → violent → arrested'], a: 1, exp: 'Aidan moves from avoidance (running away) through confrontation (facing his grief and Sean) to tentative hope.' },
+  { cat: 'Charaktere', q: 'How does Aidan use humour in the novel?', opts: ['To entertain others','As a defensive shield to hide his grief and vulnerability','To mock Iona\'s beliefs','To bond with Sean'], a: 1, exp: 'Aidan\'s sarcasm and black humour are a protective mechanism — they stop people from getting close enough to see his pain.' },
+  { cat: 'Charaktere', q: 'What is Nan\'s role in Aidan\'s life?', opts: ['She pressures him to join Sean\'s group','She provides emotional stability and warmth','She reports him to the police','She encourages him to leave Derry'], a: 1, exp: 'Nan is Aidan\'s grandmother and the emotional anchor of his home life — caring and perceptive, she senses more than she lets on.' },
+  { cat: 'Charaktere', q: 'Why is Iona\'s faith important to her character?', opts: ['It makes her judgmental of Aidan','It gives her inner strength and a moral compass, but she questions inherited views','It drives her to join the church','It separates her from her family'], a: 1, exp: 'Iona is genuinely religious, but her faith makes her think for herself — it gives her the moral courage to act, rather than just obey community rules.' },
+  { cat: 'Charaktere', q: 'What is the key difference between Aidan\'s and Iona\'s character arcs?', opts: ['Aidan becomes more religious, Iona less so','Aidan\'s arc is internal (opening up emotionally), Iona\'s is external (resisting social pressure)','Aidan leaves Derry, Iona stays','They have the same arc'], a: 1, exp: 'Aidan\'s journey is about emotional opening up — learning to trust and feel again. Iona\'s is about standing firm against family and community pressure.' },
+  { cat: 'Charaktere', q: 'Why is Sean NOT simply a villain in the novel?', opts: ['He is very funny','He is presented as someone lost rather than evil — a product of his environment','He helps Aidan and Iona meet','He has no real impact on the story'], a: 1, exp: 'Sean\'s radicalisation is presented as tragic — he is drawn into violence not out of pure malice, but because of the community he grew up in.' },
+  { cat: 'Charaktere', q: 'What does Iona do at the start of the novel that immediately reveals her moral courage?', opts: ['She reports the attackers to her father','She stops the attack by confronting the Loyalist youths directly','She films the attack and leaves','She calls an ambulance and waits'], a: 1, exp: 'Iona steps in, films the attack, and confronts the attackers — an instinctive moral act that defines her character from page one.' },
+  { cat: 'Charaktere', q: 'What was Aidan\'s father\'s background?', opts: ['A teacher','A former political prisoner who is now absent from Aidan\'s life','A police officer','A church minister'], a: 1, exp: 'Aidan\'s father was a political prisoner — his absence and the violence associated with that world has left deep scars on Aidan.' },
+
+  // ── THEMEN ────────────────────────────────────────────────────────────
+  { cat: 'Themen', q: 'Which literary work is "Guard Your Heart" explicitly compared to by the author?', opts: ['Hamlet','Romeo and Juliet','1984','Wuthering Heights'], a: 1, exp: 'Sue Divin herself calls it a Romeo and Juliet story — two young people from opposing communities who fall in love.' },
+  { cat: 'Themen', q: 'What does the Peace Bridge symbolise in the novel?', opts: ['The division between rich and poor','The literal and symbolic possibility of connection across the divide','The danger of alcohol','The power of the police'], a: 1, exp: 'The Peace Bridge connects the two sides of Derry — both literally and symbolically, it represents the hope of reconciliation.' },
+  { cat: 'Themen', q: 'What does Sean\'s storyline primarily represent?', opts: ['The importance of brotherhood','The legacy of the Troubles and the danger of radicalisation','The failures of the police','The pressure of education'], a: 1, exp: 'Sean shows that paramilitary logic can still pull young men in — the Troubles may be officially over, but their culture persists.' },
+  { cat: 'Themen', q: 'Which theme is central to BOTH Aidan and Iona\'s individual stories?', opts: ['The desire for wealth','Identity imposed by community vs. self-determined identity','Fear of the police','Loneliness at school'], a: 1, exp: 'Both are expected to conform to their community\'s identity. The novel asks whether they can choose who they are for themselves.' },
+  { cat: 'Themen', q: 'What is the significance of Aidan and Iona sharing the same birthday?', opts: ['It is just a coincidence','It symbolises that they are two sides of the same coin — the same generation divided','It means they are distantly related','It is used to confuse readers'], a: 1, exp: 'Their shared birthday is a deliberate symbol: they are the same generation, born the same day, separated only by inherited division.' },
+  { cat: 'Themen', q: 'What does Iona\'s quote about "culture not guns" mean?', opts: ['That everything in Derry is now peaceful','That sectarianism still exists but expresses itself through culture rather than open violence','That she prefers art to politics','That music replaced fighting'], a: 1, exp: 'Iona observes that while physical violence has reduced, the underlying prejudice lives on — now through flags, bands, and culture.' },
+  { cat: 'Themen', q: 'What does Aidan\'s grief over his mother represent thematically?', opts: ['It is just personal backstory with no deeper meaning','It shows how unresolved trauma prevents people from connecting with others and moving forward','It represents the death of religion in Derry','It symbolises the end of the Troubles'], a: 1, exp: 'Aidan\'s grief is a microcosm of the novel\'s larger theme: unprocessed pain — whether personal or political — keeps people trapped.' },
+  { cat: 'Themen', q: 'Why does the novel use alternating first-person narrators?', opts: ['To confuse the reader','To show that the same events look completely different depending on your perspective','To save time telling the story','To make Iona the main character'], a: 1, exp: 'The alternating voices are a structural embodiment of the novel\'s theme: perspective shapes reality, and understanding requires seeing from both sides.' },
+  { cat: 'Themen', q: 'What does the sectarian attack in Chapter 1 show about life in Derry in 2016?', opts: ['That the Good Friday Agreement solved everything','That despite official peace, sectarian hatred and violence are still real','That the police protect everyone equally','That young people no longer care about religion'], a: 1, exp: 'The attack shows the gap between official peace and lived reality — the Agreement ended the war on paper, but not in people\'s hearts and streets.' },
+  { cat: 'Themen', q: 'How is the theme of hope shown in the novel?', opts: ['Through Sean giving up radicalisation','Through Aidan and Iona\'s relationship itself — a choice to connect across division','Through the police stopping violence','Through Derry becoming peacefully unified'], a: 1, exp: 'Aidan and Iona\'s relationship is itself an act of hope — it represents the possibility that the next generation can choose differently.' },
+  { cat: 'Themen', q: 'Which two themes are shown MOST clearly through Sean\'s character?', opts: ['Love and hope','Radicalisation and the legacy of the Troubles','Grief and identity','Religion and family'], a: 1, exp: 'Sean embodies the legacy of the Troubles — how violence and hatred are passed down — and shows how easily radicalisation can happen.' },
+  { cat: 'Themen', q: 'What does the novel suggest about prejudice?', opts: ['That it is natural and cannot be changed','That it is inherited and learned, but can be questioned and broken by individuals','That it only exists in Northern Ireland','That education automatically removes it'], a: 1, exp: 'Divin shows prejudice as something passed down through families and communities — but also something individuals can choose to reject, as both Aidan and Iona do.' },
+  { cat: 'Themen', q: 'What is the significance of Derry\'s divided geography in the novel?', opts: ['It is just a realistic detail with no deeper meaning','It physically mirrors the social divide — crossing the bridge is literally crossing into enemy territory','It shows that Derry is a large city','It represents economic inequality'], a: 1, exp: 'The two sides of Derry — Catholic west bank, Protestant east bank — are a physical map of the social divide. The Peace Bridge is the symbol of potential crossing.' },
+
+  // ── AUFGABEN ──────────────────────────────────────────────────────────
+  { cat: 'Aufgaben', q: 'In a summary, which tense should you use?', opts: ['Past tense','Present tense','Future tense','A mix of all three'], a: 1, exp: 'Always write summaries in the present tense: "Aidan crosses the bridge" not "Aidan crossed the bridge".' },
+  { cat: 'Aufgaben', q: 'When writing an atmosphere analysis, what should you always do after naming the atmosphere?', opts: ['Write your opinion','Quote the text and analyse the language technique used','Give a character description','Summarise the plot'], a: 1, exp: 'Name the atmosphere → Quote + name the device used → Explain what it conveys → Connect to theme/character.' },
+  { cat: 'Aufgaben', q: 'In a perspective rewrite (1st → 3rd person), what is the most important rule?', opts: ['Change the events to make them more dramatic','Keep all events exactly the same, only change pronouns and person','Add a new character','Change the time period'], a: 1, exp: 'Events must stay identical. You only change I/me/my → he/she/him/her. Nothing else in the plot changes.' },
+  { cat: 'Aufgaben', q: 'When rewriting from 3rd → 1st person, what can you ADDITIONALLY add?', opts: ['New plot events','Inner thoughts and feelings the narrator could now express','Dialogue between new characters','A different ending'], a: 1, exp: 'Switching to 1st person opens up the narrator\'s inner world — you can add thoughts like "My heart raced..." to enrich the text.' },
+  { cat: 'Aufgaben', q: 'In a Comment/Assess (Stellungnahme), what is the purpose of the counter-argument?', opts: ['To confuse the reader','To show that you can think in a balanced and nuanced way','To admit your position is wrong','To summarise the plot'], a: 1, exp: '"On the other hand..." shows the examiner you can see multiple perspectives — it makes your argument more convincing, not weaker.' },
+  { cat: 'Aufgaben', q: 'Which phrase best opens an atmosphere analysis?', opts: ['"I think the story is very sad because..."', '"The author creates a tense atmosphere by using..."', '"In my opinion, the book is interesting."', '"The characters feel nervous."'], a: 1, exp: 'Start by naming the atmosphere + crediting the author: "The author creates a [adjective] atmosphere by...".' },
+  { cat: 'Aufgaben', q: 'What should you NOT include in a summary?', opts: ['Setting and main characters','Your personal opinion or "I think"','The main events','The outcome/result'], a: 1, exp: 'A summary is objective — no "I think", no opinions. Just who, where, when, what happened, and what resulted.' },
+  { cat: 'Aufgaben', q: 'What is a useful structure for a Stellungnahme (comment/assess)?', opts: ['Summary → themes → characters → opinion','Intro with position → Argument 1 → Argument 2 → Counter-argument → Conclusion','Plot summary → quote → analysis → summary','Opinion → facts → more facts → opinion'], a: 1, exp: 'The classic structure: state position → argue it with evidence → acknowledge the other side → restate conclusion.' },
+  { cat: 'Aufgaben', q: 'Which of these is a good atmosphere adjective for the attack scene in Chapter 1?', opts: ['Cheerful','Threatening and oppressive','Hopeful','Comical'], a: 1, exp: '"Threatening" and "oppressive" capture the violent, dark mood of the attack. Always match your adjective to the actual tone.' },
+  { cat: 'Aufgaben', q: 'In an atmosphere analysis, what does "connect to theme" mean?', opts: ['Quote from a different book','Explain how the mood reflects one of the novel\'s larger ideas','Give a dictionary definition','Compare to another scene'], a: 1, exp: 'E.g.: "The threatening atmosphere reflects the novel\'s theme of sectarianism — danger is always present for those who cross boundaries."' },
+  { cat: 'Aufgaben', q: 'What is the MAIN difference between a summary and a character analysis?', opts: ['Length','A summary retells events objectively; a character analysis examines HOW and WHY a character behaves','Language used','The tense'], a: 1, exp: 'Summary = what happened. Character analysis = who the person is, why they act, what their actions reveal, how they develop.' },
+  { cat: 'Aufgaben', q: 'Which sentence correctly starts a perspective rewrite (Aidan\'s 1st person → 3rd person)?', opts: ['"I was drunk and angry." → "She was drunk and angry."', '"I stumbled across the bridge." → "He stumbled across the bridge."', '"I stumbled across the bridge." → "They stumbled across the bridge."', '"I was nervous." → "We were nervous."'], a: 1, exp: 'Aidan is male, so 1st person "I" becomes 3rd person "He" — and all other pronouns (me → him, my → his) follow the same rule.' },
+  { cat: 'Aufgaben', q: 'When analysing atmosphere, what language technique creates tension through SENTENCE LENGTH?', opts: ['Metaphor','Short, punchy sentences — they speed up the pace and mirror panic or urgency','Alliteration','Simile'], a: 1, exp: 'Short sentences = fast pace = tension. Long sentences = reflection, calm, complexity. Always connect sentence structure to mood.' },
+  { cat: 'Aufgaben', q: 'In a comment/assess, what does "This is supported by..." do?', opts: ['Introduces a new topic','Provides evidence from the text to back up your argument','Changes your position','Summarises the plot'], a: 1, exp: '"This is supported by the fact that Aidan..." connects your opinion to textual evidence — essential for a convincing argument.' },
+];
+
+
+// ─── Quiz State ───────────────────────────────────────────────────────────
+let quizInitialized = false;
+let currentPool = [];
+let usedPool = [];
+let currentQ = null;
+let score = 0;
+let total = 0;
+let answered = false;
+let roundSize = 10;
+let currentRound = [];
+let roundIndex = 0;
+let roundScore = 0;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function initQuiz() {
+  quizInitialized = true;
+  currentPool = shuffle([...ALL_QUESTIONS]);
+  usedPool = [];
+  score = 0; total = 0;
+  startNewRound();
+}
+
+function startNewRound() {
+  // Refill pool if needed
+  if (currentPool.length < roundSize) {
+    currentPool = shuffle([...currentPool, ...usedPool]);
+    usedPool = [];
+  }
+  currentRound = currentPool.splice(0, roundSize);
+  usedPool.push(...currentRound);
+  roundIndex = 0;
+  roundScore = 0;
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+  currentQ = currentRound[roundIndex];
+  const opts = shuffle(currentQ.opts.map((o, i) => ({ text: o, correct: i === currentQ.a })));
+
+  const catColors = { 'Plot': 'b-warn', 'Charaktere': 'b-blue', 'Themen': 'b-green', 'Aufgaben': 'b-red' };
+  const cc = catColors[currentQ.cat] || 'b-blue';
+
+  document.getElementById('quiz-inner').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+      <span class="badge ${cc}">${currentQ.cat}</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-muted)">${roundIndex + 1} / ${roundSize}</span>
+    </div>
+    <div id="qprogbar" style="background:var(--surface2);border-radius:4px;height:4px;margin-bottom:1.2rem;overflow:hidden">
+      <div style="background:var(--accent);height:4px;width:${((roundIndex)/roundSize)*100}%;transition:width .4s"></div>
+    </div>
+    <p style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:1.2rem;line-height:1.5">${currentQ.q}</p>
+    <div id="opts" style="display:flex;flex-direction:column;gap:8px">
+      ${opts.map((o, i) => `
+        <button onclick="selectOpt(this, ${o.correct})"
+          style="text-align:left;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;font-size:13px;color:var(--text);cursor:pointer;transition:all .15s;font-family:'IBM Plex Sans',sans-serif"
+          data-correct="${o.correct}">
+          <span style="color:var(--text-muted);font-family:'IBM Plex Mono',monospace;margin-right:.5rem">${String.fromCharCode(65+i)}.</span>${o.text}
+        </button>`).join('')}
+    </div>
+    <div id="feedback" style="display:none;margin-top:1rem"></div>
+    <div id="next-btn" style="display:none;margin-top:1rem;text-align:right">
+      <button onclick="nextQuestion()" style="background:var(--accent);color:#0f1117;border:none;border-radius:8px;padding:.6rem 1.4rem;font-size:13px;font-weight:600;cursor:pointer;font-family:'IBM Plex Sans',sans-serif">
+        ${roundIndex + 1 < roundSize ? 'Nächste Frage →' : 'Ergebnis ansehen →'}
+      </button>
+    </div>
+  `;
+}
+
+function selectOpt(btn, isCorrect) {
+  if (answered) return;
+  answered = true;
+  total++;
+
+  const allBtns = document.querySelectorAll('#opts button');
+  allBtns.forEach(b => {
+    b.style.cursor = 'default';
+    if (b.dataset.correct === 'true') {
+      b.style.background = 'rgba(78,203,141,0.15)';
+      b.style.borderColor = 'var(--accent3)';
+      b.style.color = 'var(--accent3)';
+    }
+  });
+
+  if (isCorrect) {
+    btn.style.background = 'rgba(78,203,141,0.2)';
+    btn.style.borderColor = 'var(--accent3)';
+    score++;
+    roundScore++;
+  } else {
+    btn.style.background = 'rgba(224,92,111,0.15)';
+    btn.style.borderColor = 'var(--accent4)';
+    btn.style.color = 'var(--accent4)';
+  }
+
+  const fb = document.getElementById('feedback');
+  fb.style.display = 'block';
+  fb.innerHTML = `
+    <div class="alert ${isCorrect ? 'alert-green' : 'alert-red'}">
+      <span class="alert-icon">${isCorrect ? '✅' : '❌'}</span>
+      <span><strong>${isCorrect ? 'Richtig!' : 'Falsch.'}</strong> ${currentQ.exp}</span>
+    </div>`;
+
+  document.getElementById('next-btn').style.display = 'block';
+  document.getElementById('next-btn').querySelector('button').textContent =
+    roundIndex + 1 < roundSize ? 'Nächste Frage →' : 'Ergebnis ansehen →';
+}
+
+function nextQuestion() {
+  roundIndex++;
+  if (roundIndex >= roundSize) {
+    showRoundResult();
+  } else {
+    showQuestion();
+  }
+}
+
+function showRoundResult() {
+  const pct = Math.round((roundScore / roundSize) * 100);
+  let emoji, msg, color;
+  if (pct >= 90) { emoji='🏆'; msg='Ausgezeichnet! Du kennst das Buch!'; color='var(--accent3)'; }
+  else if (pct >= 70) { emoji='🎯'; msg='Sehr gut! Noch ein bisschen üben.'; color='var(--accent)'; }
+  else if (pct >= 50) { emoji='📚'; msg='OK — nochmal drüber lesen!'; color='#5b8cf7'; }
+  else { emoji='💪'; msg='Weitermachen — du schaffst das!'; color='var(--accent4)'; }
+
+  // Category breakdown
+  const cats = {};
+  currentRound.forEach((q, i) => {
+    if (!cats[q.cat]) cats[q.cat] = { total: 0, correct: 0 };
+    cats[q.cat].total++;
+  });
+
+  document.getElementById('quiz-inner').innerHTML = `
+    <div style="text-align:center;padding:1.5rem 0">
+      <div style="font-size:3rem;margin-bottom:.5rem">${emoji}</div>
+      <div style="font-family:'Playfair Display',serif;font-size:2rem;color:${color};margin-bottom:.3rem">${roundScore} / ${roundSize}</div>
+      <div style="font-size:14px;color:var(--text-muted);margin-bottom:.3rem">${pct}% korrekt</div>
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:1.5rem">${msg}</div>
+
+      <div style="background:var(--surface2);border-radius:8px;padding:1rem;margin-bottom:1.5rem;text-align:left">
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:.6rem;text-transform:uppercase;letter-spacing:.06em">Gesamt-Score dieser Session</div>
+        <div style="font-size:22px;font-weight:600;color:var(--text)">${score} / ${total} <span style="font-size:13px;color:var(--text-muted)">Fragen insgesamt</span></div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <button onclick="startNewRound()" style="background:var(--accent);color:#0f1117;border:none;border-radius:8px;padding:.7rem 1.4rem;font-size:13px;font-weight:600;cursor:pointer;font-family:'IBM Plex Sans',sans-serif">
+          🔄 Neue Runde (andere Fragen)
+        </button>
+        <button onclick="initQuiz()" style="background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.7rem 1.4rem;font-size:13px;cursor:pointer;font-family:'IBM Plex Sans',sans-serif">
+          🔃 Komplett neu starten
+        </button>
+      </div>
+    </div>`;
+}
+</script>
+</body>
+</html>
